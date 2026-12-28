@@ -377,7 +377,44 @@ a:focus-visible {
   letter-spacing: 1px;
 }
 
-/* hero leaderboard card (P1) */
+/* 3D tilted landing cards (hero Top 3 + Repo Buddy spotlight) */
+.lp-hero__visual .tilted-card,
+.lp-buddy-tilt .tilted-card {
+  --tc-shadow-color: rgba(20, 20, 40, 0.28);
+  --tc-rim-color: rgba(20, 20, 24, 0.08);
+  --tc-rim-light: rgba(255, 255, 255, 0.65);
+}
+html[data-theme="dark"] .lp-hero__visual .tilted-card,
+html[data-theme="dark"] .lp-buddy-tilt .tilted-card {
+  --tc-shadow-color: rgba(0, 0, 0, 0.65);
+  --tc-rim-color: rgba(255, 255, 255, 0.09);
+  --tc-rim-light: rgba(255, 255, 255, 0.14);
+}
+.lp-buddy-tilt .tilted-card__front {
+  position: relative;
+}
+.lp-hero__visual .tilted-card__body,
+.lp-buddy-tilt .tilted-card__body {
+  width: 100%;
+  border-radius: var(--radius-xl);
+}
+.lp-hero__visual .tilted-card__body {
+  box-shadow: 0 8px 0 var(--border-strong);
+}
+.lp-buddy-tilt .tilted-card__body {
+  box-shadow: 0 10px 0 var(--border-strong);
+}
+.lp-hero__visual .tilted-card__overlay {
+  pointer-events: none;
+}
+.lp-hero__visual .tilted-card__glare,
+.lp-buddy-tilt .tilted-card__glare {
+  mix-blend-mode: normal;
+}
+html[data-theme="dark"] .lp-hero__visual .tilted-card__glare,
+html[data-theme="dark"] .lp-buddy-tilt .tilted-card__glare {
+  mix-blend-mode: screen;
+}
 .hb {
   position: relative;
   z-index: 1;
@@ -385,6 +422,111 @@ a:focus-visible {
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: 0 8px 0 var(--border-strong), 0 24px 40px rgba(20, 20, 40, 0.1);
+}
+.lp-hero__visual .hb,
+.lp-buddy-tilt .lp-buddy-card {
+  box-shadow: none;
+}
+.lp-hero__visual .hb-head h2,
+.lp-hero__visual .hb-live,
+.lp-hero__visual .hb-row,
+.lp-hero__visual .hb-row .hb-rank,
+.lp-hero__visual .hb-row .hb-avatar,
+.lp-hero__visual .hb-row .hb-who,
+.lp-hero__visual .hb-row .hb-score,
+.lp-hero__visual .hb-cta,
+.lp-hero__visual .hb-cta .hb-rank,
+.lp-hero__visual .hb-cta .hb-who,
+.lp-buddy-tilt .lp-ring,
+.lp-buddy-tilt .lp-ring span,
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child .eyebrow,
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child strong,
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child > span:last-child,
+.lp-buddy-tilt .lp-buddy-card li > svg,
+.lp-buddy-tilt .lp-buddy-card li div,
+.lp-buddy-tilt .lp-buddy-card li em {
+  transform: translate3d(
+    calc(var(--tc-px, 0) * var(--hb-depth, 0) * 1px),
+    calc(var(--tc-py, 0) * var(--hb-depth, 0) * 1px),
+    0
+  );
+}
+.lp-hero__visual .hb-head h2 {
+  --hb-depth: 10;
+}
+.lp-hero__visual .hb-live {
+  --hb-depth: 18;
+}
+.lp-hero__visual .hb-list > .hb-row:nth-child(1) {
+  --hb-depth: 18;
+}
+.lp-hero__visual .hb-list > .hb-row:nth-child(2) {
+  --hb-depth: 12;
+}
+.lp-hero__visual .hb-list > .hb-row:nth-child(3) {
+  --hb-depth: 6;
+}
+.lp-hero__visual .hb-row .hb-rank,
+.lp-hero__visual .hb-cta .hb-rank {
+  --hb-depth: 12;
+}
+.lp-hero__visual .hb-row .hb-avatar {
+  --hb-depth: 8;
+}
+.lp-hero__visual .hb-row .hb-who,
+.lp-hero__visual .hb-cta .hb-who {
+  --hb-depth: 6;
+}
+.lp-hero__visual .hb-row .hb-score {
+  --hb-depth: 10;
+}
+.lp-hero__visual .hb-me .hb-cta,
+.lp-hero__visual .hb-me .hb-row {
+  --hb-depth: 12;
+}
+.lp-buddy-tilt .lp-ring {
+  --hb-depth: 22;
+}
+.lp-buddy-tilt .lp-ring span {
+  --hb-depth: 10;
+}
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child .eyebrow {
+  --hb-depth: 18;
+}
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child strong {
+  --hb-depth: 12;
+}
+.lp-buddy-tilt .lp-buddy-card__head > div:last-child > span:last-child {
+  --hb-depth: 6;
+}
+.lp-buddy-tilt .lp-buddy-card li > svg,
+.lp-buddy-tilt .lp-buddy-card li em {
+  --hb-depth: 14;
+}
+.lp-buddy-tilt .lp-buddy-card li div {
+  --hb-depth: 8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero__visual .hb-head h2,
+  .lp-hero__visual .hb-live,
+  .lp-hero__visual .hb-row,
+  .lp-hero__visual .hb-row .hb-rank,
+  .lp-hero__visual .hb-row .hb-avatar,
+  .lp-hero__visual .hb-row .hb-who,
+  .lp-hero__visual .hb-row .hb-score,
+  .lp-hero__visual .hb-cta,
+  .lp-hero__visual .hb-cta .hb-rank,
+  .lp-hero__visual .hb-cta .hb-who,
+  .lp-buddy-tilt .lp-ring,
+  .lp-buddy-tilt .lp-ring span,
+  .lp-buddy-tilt .lp-buddy-card__head > div:last-child .eyebrow,
+  .lp-buddy-tilt .lp-buddy-card__head > div:last-child strong,
+  .lp-buddy-tilt .lp-buddy-card__head > div:last-child > span:last-child,
+  .lp-buddy-tilt .lp-buddy-card li > svg,
+  .lp-buddy-tilt .lp-buddy-card li div,
+  .lp-buddy-tilt .lp-buddy-card li em {
+    transform: none;
+  }
 }
 .hb-head {
   display: flex;
@@ -572,12 +714,45 @@ html[data-theme="dark"] .hb-row.is-me .hb-rank {
   font-weight: 900;
 }
 .lp-feature,
-.lp-faq details,
 .lp-demo__frame {
   border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+.lp-faq > div {
+  display: grid;
+  gap: 0.85rem;
+}
+.lp-faq details {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--border), 0 10px 22px rgba(20, 20, 40, 0.05);
+}
+html[data-theme="dark"] .lp-faq details {
+  box-shadow: 0 4px 0 #0a0a0d, 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+.lp-faq summary {
+  padding: 1.15rem 1.45rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lp-faq summary::after {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+.lp-faq details p {
+  margin: 0;
+  padding: 0 3.2rem 1.25rem 1.45rem;
+  line-height: 1.6;
 }
 .lp-feature__icon {
   border-radius: 12px;
@@ -626,6 +801,12 @@ html[data-theme="dark"] .hb-row.is-me .hb-rank {
   }
   .hb-score {
     font-size: 1.3rem;
+  }
+  .lp-faq summary {
+    padding: 1rem 1.15rem;
+  }
+  .lp-faq details p {
+    padding: 0 1.15rem 1.1rem;
   }
 }
 

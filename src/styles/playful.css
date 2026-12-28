@@ -572,12 +572,42 @@ html[data-theme="dark"] .hb-row.is-me .hb-rank {
   font-weight: 900;
 }
 .lp-feature,
-.lp-faq details,
 .lp-demo__frame {
   border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+.lp-faq > div {
+  display: grid;
+  gap: 0.85rem;
+}
+.lp-faq details {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.lp-faq summary {
+  padding: 1.15rem 1.45rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lp-faq summary::after {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+.lp-faq details p {
+  margin: 0;
+  padding: 0 3.2rem 1.25rem 1.45rem;
+  line-height: 1.6;
 }
 .lp-feature__icon {
   border-radius: 12px;
@@ -626,6 +656,12 @@ html[data-theme="dark"] .hb-row.is-me .hb-rank {
   }
   .hb-score {
     font-size: 1.3rem;
+  }
+  .lp-faq summary {
+    padding: 1rem 1.15rem;
+  }
+  .lp-faq details p {
+    padding: 0 1.15rem 1.1rem;
   }
 }
 
